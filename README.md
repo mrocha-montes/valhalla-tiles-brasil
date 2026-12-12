@@ -18,6 +18,11 @@ Each release is tagged with the day of the OpenStreetMap data and has:
 Built by `build.py` (the places by `places.py`, with osmium-tool in Debian's image) with Valhalla 3.9.1 (`ghcr.io/valhalla/valhalla-scripted`, pinned by digest) from
 [Geofabrik's Brazil extract](https://download.geofabrik.de/south-america/brazil.html).
 
+Speeds: OpenStreetMapSpeeds' default speeds table (pinned), with its rural speeds for Brazil
+emptied, so that a road outside town takes its tagged `maxspeed`, else Valhalla's own speed for its
+class; the table's rural rows gave primary roads about 33 km/h and sent routes round mountain roads
+by long motorways. Town speeds are the table's. From the build after 2026-12-04.
+
 ## License
 
 The tiles and the places are databases derived from OpenStreetMap data, © OpenStreetMap contributors, and are
