@@ -6,7 +6,7 @@
 
 From the same OpenStreetMap extract as the routing tiles (build.py): every node, way or relation
 with a name and a tag that makes it a place one rides to (a shop, a fuel station, a workshop, a
-hospital, an airport...). osmium-tool picks them out, run in Debian's image so that nothing is
+hospital, an airport, a town...). osmium-tool picks them out, run in Debian's image so that nothing is
 installed on the machine; a way or a relation is placed at the middle of its outline. Each place
 goes to the state whose outline holds it (outlines.json, the app's own `assets/regions/br.json`).
 
@@ -52,9 +52,13 @@ IMAGE = "debian:bookworm-slim"
 MEMORY = "3g"
 
 # The tags that make something a place to ride to, in the order the kind is taken from.
-KEYS = ["amenity", "shop", "tourism", "aeroway", "railway", "public_transport", "leisure", "healthcare", "office", "craft", "historic"]
+KEYS = ["place", "amenity", "shop", "tourism", "aeroway", "railway", "public_transport", "leisure", "healthcare", "office", "craft", "historic"]
 # For these keys only these values: a named runway or platform is not a destination.
 ONLY = {
+    # Cities, towns and villages, with the names riders call them by: Aparecida's alt_name is
+    # "Aparecida do Norte" (2026-12-14). The census gives the cities, not those names, nor the
+    # villages that are districts of a city (Visconde de Mauá). Neighbourhoods come from the census.
+    "place": {"city", "town", "village"},
     "aeroway": {"aerodrome", "terminal", "heliport"},
     "railway": {"station", "halt"},
     "public_transport": {"station"},
